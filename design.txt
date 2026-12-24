@@ -1,0 +1,19 @@
+┌──────────────────────────────────────┐
+│  TaskFlow                  🌙 Theme │
+│  Manage your daily tasks            │
+│                                      │
+│  ┌──────────────────────────────┐   │
+│  │ Add a new task...      [+]   │   │
+│  └──────────────────────────────┘   │
+│                                      │
+│  All Tasks   Active   Completed     │
+│  ────────────────────────────────   │
+│                                      │
+│  □ Learn React Hooks           🗑   │
+│  ☑ Practice useReducer         🗑   │
+│  □ Build TaskFlow UI            🗑   │
+│                                      │
+│  ────────────────────────────────   │
+│  Total: 3   Active: 2   Done: 1     │
+│                                      │
+└──────────────────────────────────────┘
