@@ -1,17 +1,26 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import TaskList from './TaskList'
 
 const Header = () => {
     const ref = useRef(null)
     const [taskInput, setTaskInput] = useState('')
-    console.log(taskInput);
-
-    function handleClick() {
-        ref.current.focus()
-    }
+    const [task, setTask] = useState([])
 
     function inputField(e) {
         setTaskInput(e.target.value);
+    }
+
+    function addTask() {
+        if (taskInput.trim() === '') {
+            return;
+        }
+        setTask([...task, {
+            id : crypto.randomUUID(),
+            title : taskInput,
+            completed : false,
+        }]);
+        setTaskInput('')
+
     }
 
     return (
@@ -23,13 +32,15 @@ const Header = () => {
             {/* input div */}
             <div className='border-2 w-1/3 my-10 py-2 rounded flex justify-between px-4'>
                 <input
+                    value={taskInput}
                     onChange={inputField}
+                    onKeyDown={(e) => e.key === 'Enter' && addTask()}
                     ref={ref}
                     className='px-4 rounded w-96 focus:outline-1 focus:outline-gray-400'
                     placeholder='Add New Tasks...'
                     type="text" />
                 <button
-                    onClick={handleClick}
+                    onClick={addTask}
                     className='font-bold text-3xl active:scale-95 hover:cursor-pointer'>+</button>
             </div>
 
@@ -48,7 +59,7 @@ const Header = () => {
             <div className='border-t border-gray-500 p-4'></div>
 
             {/* Task list */}
-            <TaskList />
+            <TaskList work={task} />
 
         </div>
     )
