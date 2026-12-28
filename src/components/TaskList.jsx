@@ -1,6 +1,6 @@
 import { Trash } from 'lucide-react'
 
-const TaskList = ({ work, condition, deleteTask }) => {
+const TaskList = ({ work, condition, deleteTask, totalTasks, activeTasks, completedTasks }) => {
     return (
         <div>
 
@@ -36,8 +36,8 @@ const TaskList = ({ work, condition, deleteTask }) => {
             {/* Stats */}
             <div className='flex gap-5 px-4 font-semibold text-gray-900'>
                 <span className='pr-6 border-r'>Total: {work.length} </span>
-                <span className='pr-6 border-r'>Active: 1 </span>
-                <span>Done: 1 </span>
+                <span className='pr-6 border-r'>Active: {activeTasks} </span>
+                <span>Done: {completedTasks} </span>
             </div>
         </div >
     )

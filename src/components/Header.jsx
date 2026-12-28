@@ -5,6 +5,7 @@ const Header = () => {
     const ref = useRef(null)
     const [taskInput, setTaskInput] = useState('')
     const [task, setTask] = useState([])
+    const [filter, setFilter] = useState('All')
 
     function inputField(e) {
         setTaskInput(e.target.value);
@@ -38,6 +39,25 @@ const Header = () => {
             )
         );
     }
+    const filteredTasks = task.filter(item => {
+        if (filter === "All") {
+            return true;
+        }
+
+        if (filter === "Active") {
+            return !item.completed;
+        }
+
+        if (filter === "Completed") {
+            return item.completed;
+        }
+    });
+
+    const totalTasks = task.length;
+
+    const activeTasks = task.filter(item => !item.completed).length;
+
+    const completedTasks = task.filter(item => item.completed).length;
 
     return (
         <div className='px-16 py-16 bg-gray-100 h-screen '>
@@ -65,9 +85,19 @@ const Header = () => {
             <div className='h-auto px-2'>
                 <h1 className=' text-lg font-semibold'>All Active Tasks Completed</h1>
                 <div className='flex gap-5 items-center py-6'>
-                    <button className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'>All</button>
-                    <button className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'>Active</button>
-                    <button className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'>Completed</button>
+
+                    <button
+                        onClick={() => setFilter('All')}
+                        className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'
+                    >All</button>
+                    <button
+                        onClick={() => setFilter('Active')}
+                        className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'
+                    >Active</button>
+                    <button
+                        onClick={() => setFilter('Completed')}
+                        className='px-2 rounded-xl bg-gray-200 outline-1 active:scale-95 cursor-pointer'
+                    >Completed</button>
                 </div>
             </div>
 
@@ -75,7 +105,14 @@ const Header = () => {
             <div className='border-t border-gray-500 p-4'></div>
 
             {/* Task list */}
-            <TaskList work={task} condition={condition} deleteTask={deleteTask} />
+            <TaskList
+                work={filteredTasks}
+                condition={condition}
+                deleteTask={deleteTask}
+                totalTasks={totalTasks}
+                activeTasks={activeTasks}
+                completedTasks={completedTasks}
+            />
 
         </div>
     )
