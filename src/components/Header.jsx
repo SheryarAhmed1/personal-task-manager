@@ -10,17 +10,33 @@ const Header = () => {
         setTaskInput(e.target.value);
     }
 
+    // function for adding new task
     function addTask() {
         if (taskInput.trim() === '') {
             return;
         }
         setTask([...task, {
-            id : crypto.randomUUID(),
-            title : taskInput,
-            completed : false,
+            id: crypto.randomUUID(),
+            title: taskInput,
+            completed: false,
         }]);
         setTaskInput('')
+    }
 
+    // function for removing task
+    function deleteTask(id) {
+        setTask(prev => prev.filter(item => item.id !== id));
+    }
+
+    // checking condditon
+    function condition(id) {
+        setTask(prev =>
+            prev.map(item =>
+                item.id === id
+                    ? { ...item, completed: !item.completed }
+                    : item
+            )
+        );
     }
 
     return (
@@ -59,7 +75,7 @@ const Header = () => {
             <div className='border-t border-gray-500 p-4'></div>
 
             {/* Task list */}
-            <TaskList work={task} />
+            <TaskList work={task} condition={condition} deleteTask={deleteTask} />
 
         </div>
     )

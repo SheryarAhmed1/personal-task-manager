@@ -1,20 +1,28 @@
 import { Trash } from 'lucide-react'
 
-const TaskList = ({ work }) => {
+const TaskList = ({ work, condition, deleteTask }) => {
     return (
-        <div className=''>
+        <div>
 
             <div className='pb-10'>
                 {work.map((list, index) =>
                     <div key={index} className='flex justify-between items-center w-1/3 border-b border-gray-300 px-6 py-2 list-none'>
 
                         <div className='flex gap-1'>
-                            <input type="checkbox" />
-                            <li className=''>{list.title}</li>
+                            <input
+                                checked={list.completed}
+                                onChange={() => condition(list.id)}
+                                type="checkbox"
+                            />
+                            <li className={list.completed ? 'line-through' : 'no-underline'}>{list.title}</li>
                         </div>
 
                         <div>
-                            <Trash className='active:scale-95 cursor-pointer' size={18} />
+
+                            <Trash
+                                onClick={() => deleteTask(list.id)}
+                                className='active:scale-95 cursor-pointer'
+                                size={18} />
                         </div>
 
                     </div>
@@ -31,7 +39,7 @@ const TaskList = ({ work }) => {
                 <span className='pr-6 border-r'>Active: 1 </span>
                 <span>Done: 1 </span>
             </div>
-        </div>
+        </div >
     )
 }
 
