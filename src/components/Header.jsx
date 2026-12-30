@@ -62,7 +62,6 @@ const Header = () => {
     // clear all data 
     function clearTasks() {
         setTask([])
-
     }
 
     // set data | Local Storage
@@ -81,31 +80,37 @@ const Header = () => {
             </div>
 
             {/* input div */}
-            <div className='flex items-center gap-4 my-10 '>
-                <div className='border-2 w-1/3 py-2 rounded flex justify-between px-4'>
+            <div className='flex flex-col sm:flex-row items-stretch sm:items-center gap-4 my-6 sm:my-10 w-full'>
+                {/* Input & Add Button Container */}
+                <div className='border-2 w-full sm:w-2/3 md:w-1/2 lg:w-1/3 py-2 rounded flex items-center justify-between px-3 sm:px-4 gap-2'>
                     <input
                         value={taskInput}
                         onChange={inputField}
                         onKeyDown={(e) => e.key === 'Enter' && addTask()}
                         ref={ref}
-                        className='px-4 rounded w-96 focus:outline-1 focus:outline-gray-400'
+                        className='px-2 sm:px-4 py-1 rounded w-full flex-1 min-w-0 focus:outline-1 focus:outline-gray-400'
                         placeholder='Add New Tasks...'
-                        type="text" />
+                        type='text'
+                    />
                     <button
                         onClick={addTask}
-                        className='font-bold text-3xl active:scale-95 hover:cursor-pointer'>+</button>
+                        className='font-bold text-3xl leading-none active:scale-95 hover:cursor-pointer shrink-0'
+                    >
+                        +
+                    </button>
                 </div>
 
-                <div>
+                {/* Clear All Button */}
+                <div className='w-full sm:w-auto'>
                     <button
                         disabled={task.length === 0}
                         onClick={clearTasks}
-                        className='bg-red-500 text-white font-bold px-2 py-1 rounded active:scale-95 cursor-pointer'
-                    >Clear All Tasks
+                        className='w-full sm:w-auto bg-red-500 disabled:bg-red-300 text-white font-bold px-4 py-2.5 sm:py-2 rounded active:scale-95 cursor-pointer disabled:cursor-not-allowed'
+                    >
+                        Clear All Tasks
                     </button>
                 </div>
             </div>
-
 
             {/* heading */}
 
