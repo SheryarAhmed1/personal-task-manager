@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import TaskList from './TaskList'
+import Empty from './Empty'
 
 const Header = () => {
     const ref = useRef(null)
@@ -137,16 +138,19 @@ const Header = () => {
             <div className='border-t border-gray-500 p-4'></div>
 
             {/* Task list */}
-            <TaskList
-                work={filteredTasks}
-                condition={condition}
-                deleteTask={deleteTask}
-                totalTasks={totalTasks}
-                activeTasks={activeTasks}
-                completedTasks={completedTasks}
-            />
-
-        </div>
+            {task.length === 0 ? (
+                < Empty />
+            ) : (
+                < TaskList
+                    work={filteredTasks}
+                    condition={condition}
+                    deleteTask={deleteTask}
+                    totalTasks={totalTasks}
+                    activeTasks={activeTasks}
+                    completedTasks={completedTasks}
+                />
+            )}
+        </div >
     )
 }
 
