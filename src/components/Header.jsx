@@ -4,7 +4,11 @@ import TaskList from './TaskList'
 const Header = () => {
     const ref = useRef(null)
     const [taskInput, setTaskInput] = useState('')
-    const [task, setTask] = useState([])
+    // const [task, setTask] = useState([])
+    const [task, setTask] = useState(() => {
+        const savedTasks = localStorage.getItem("tasks");
+        return savedTasks ? JSON.parse(savedTasks) : [];
+    });
     const [filter, setFilter] = useState('All')
 
     function inputField(e) {
@@ -39,6 +43,8 @@ const Header = () => {
             )
         );
     }
+
+    // filter button logic
     const filteredTasks = task.filter(item => {
         if (filter === "All") {
             return true;
@@ -53,10 +59,19 @@ const Header = () => {
         }
     });
 
+    // clear all data 
+    function clearTasks() {
+        setTask([])
+
+    }
+
+    // set data | Local Storage
+    useEffect(() => {
+        localStorage.setItem("tasks", JSON.stringify(task));
+    }, [task]);
+
     const totalTasks = task.length;
-
     const activeTasks = task.filter(item => !item.completed).length;
-
     const completedTasks = task.filter(item => item.completed).length;
 
     return (
@@ -66,19 +81,31 @@ const Header = () => {
             </div>
 
             {/* input div */}
-            <div className='border-2 w-1/3 my-10 py-2 rounded flex justify-between px-4'>
-                <input
-                    value={taskInput}
-                    onChange={inputField}
-                    onKeyDown={(e) => e.key === 'Enter' && addTask()}
-                    ref={ref}
-                    className='px-4 rounded w-96 focus:outline-1 focus:outline-gray-400'
-                    placeholder='Add New Tasks...'
-                    type="text" />
-                <button
-                    onClick={addTask}
-                    className='font-bold text-3xl active:scale-95 hover:cursor-pointer'>+</button>
+            <div className='flex items-center gap-4 my-10 '>
+                <div className='border-2 w-1/3 py-2 rounded flex justify-between px-4'>
+                    <input
+                        value={taskInput}
+                        onChange={inputField}
+                        onKeyDown={(e) => e.key === 'Enter' && addTask()}
+                        ref={ref}
+                        className='px-4 rounded w-96 focus:outline-1 focus:outline-gray-400'
+                        placeholder='Add New Tasks...'
+                        type="text" />
+                    <button
+                        onClick={addTask}
+                        className='font-bold text-3xl active:scale-95 hover:cursor-pointer'>+</button>
+                </div>
+
+                <div>
+                    <button
+                        disabled={task.length === 0}
+                        onClick={clearTasks}
+                        className='bg-red-500 text-white font-bold px-2 py-1 rounded active:scale-95 cursor-pointer'
+                    >Clear All Tasks
+                    </button>
+                </div>
             </div>
+
 
             {/* heading */}
 
