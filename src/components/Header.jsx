@@ -3,9 +3,9 @@ import TaskList from './TaskList'
 import Empty from './Empty'
 
 const Header = () => {
+
     const ref = useRef(null)
     const [taskInput, setTaskInput] = useState('')
-    // const [task, setTask] = useState([])
     const [task, setTask] = useState(() => {
         const savedTasks = localStorage.getItem("tasks");
         return savedTasks ? JSON.parse(savedTasks) : [];
@@ -15,6 +15,9 @@ const Header = () => {
     function inputField(e) {
         setTaskInput(e.target.value);
     }
+    useEffect(() => {
+        ref.current?.focus();
+    }, []);
 
     // function for adding new task
     function addTask() {
@@ -64,15 +67,21 @@ const Header = () => {
     function clearTasks() {
         setTask([])
     }
+    // edit function
+    function editTask() {
+    }
+
+    // editTask()
 
     // set data | Local Storage
     useEffect(() => {
         localStorage.setItem("tasks", JSON.stringify(task));
     }, [task]);
-
+    //
     const totalTasks = task.length;
     const activeTasks = task.filter(item => !item.completed).length;
     const completedTasks = task.filter(item => item.completed).length;
+    //  
 
     return (
         <div className='px-16 py-16 bg-gray-100 h-screen '>

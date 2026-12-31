@@ -1,4 +1,4 @@
-import { Trash } from 'lucide-react'
+import { Trash, SquarePen } from 'lucide-react'
 
 const TaskList = ({ work, condition, deleteTask, totalTasks, activeTasks, completedTasks }) => {
     return (
@@ -17,8 +17,12 @@ const TaskList = ({ work, condition, deleteTask, totalTasks, activeTasks, comple
                             <li className={list.completed ? 'line-through' : 'no-underline'}>{list.title}</li>
                         </div>
 
-                        <div>
-
+                        <div
+                            className='flex gap-3 items-center'
+                        >
+                            <SquarePen
+                                className='active:scale-95 cursor-pointer'
+                                size={18} />
                             <Trash
                                 onClick={() => deleteTask(list.id)}
                                 className='active:scale-95 cursor-pointer'
@@ -35,7 +39,7 @@ const TaskList = ({ work, condition, deleteTask, totalTasks, activeTasks, comple
 
             {/* Stats */}
             <div className='flex gap-5 px-4 font-semibold text-gray-900'>
-                <span className='pr-6 border-r'>Total: {work.length} </span>
+                <span className='pr-6 border-r'>Total: {totalTasks} </span>
                 <span className='pr-6 border-r'>Active: {activeTasks} </span>
                 <span>Done: {completedTasks} </span>
             </div>
